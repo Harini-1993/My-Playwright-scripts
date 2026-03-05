@@ -1,0 +1,23 @@
+Tagging:
+npx playwright test --grep "@smoke" -----> run the test cases which are tagged as smoke - point the config file to ./tests
+
+npx playwright test --grep "@smoke" --list  -----> this is to list the test cases which are marked as @smoke
+
+npx playwright test --grep-invert "@smoke"  -----> run the all the test cases excluding those which are marked as @smoke
+
+npx playwright test --grep "@smoke|@sanity"   -----> this will run test cases which are marked as @smoke or @sanity
+ 
+npx playwright test --grep "(?=.*@smoke)(?=.*@sanity)" -----> this will run test cases which are marked as @smoke and @sanity
+
+npx playwright test --grep "Create order" --list -----> pick all the test case which contains create order(on filename / testcase name)
+
+
+
+From config file
+"scripts": {
+    "smoke_run_chrome": "npx playwright test --grep @smoke --project=chromium --workers=2 --headed",
+    "smoke_run_webkit": "playwright test --grep @smoke --project=webkit --workers=2",
+    "smoke_config": "playwright test --config=smoke.config.ts --grep @smoke"
+  },
+
+npm run smoke_run_chrome

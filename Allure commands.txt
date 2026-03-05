@@ -1,0 +1,10 @@
+npm install -D allure-playwright
+ 
+npm install -D allure-commandline
+ 
+npx playwright test --grep '@smoke' --reporter=allure-playwright
+ 
+npx allure-commandline generate ./allure-results --clean
+ 
+npx allure-commandline open ./allure-report
+ 

@@ -1,0 +1,16 @@
+http://secure.smartbearsoftware.com/samples/TestComplete11/WebOrders/Login.aspx
+
+https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+
+
+npm init playwright@latest
+√ Do you want to use TypeScript or JavaScript? · TypeScript
+√ Where to put your end-to-end tests? · tests
+√ Add a GitHub Actions workflow? (Y/n) · false
+√ Install Playwright browsers (can be done manually via 'npx playwright install')? (Y/n) · true
+npx playwright test example.spec
+npx playwright show-report
+Ctrl+C
+npx playwright test example.spec --headed
+npx playwright show-report
+Ctrl +C--to exit
