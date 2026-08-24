@@ -18,7 +18,7 @@ test('Invalid Login', async ({ page }: { page: Page }) => {
     await expect(page.locator('.oxd-alert-content-text')).toHaveText('Invalid credentials');
 });
 
-test.only('logout and verify login screen', async ({ page }: { page: Page }) => {
+test('logout and verify login screen', async ({ page }: { page: Page }) => {
     const dropdownmenu = await page.locator('.oxd-userdropdown-tab');
     await expect(dropdownmenu).toBeVisible;
     await (dropdownmenu).click();

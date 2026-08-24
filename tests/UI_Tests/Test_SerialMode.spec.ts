@@ -7,7 +7,7 @@ test.describe.configure({ mode: 'serial' });
 test.describe('Web Orders Flow', () => {
   test.beforeAll(async ({ browser }) => {
     const context = await browser.newContext();
-    page = await context.newPage();
+   const page = await context.newPage();
 
     await page.goto('http://secure.smartbearsoftware.com/samples/TestComplete11/WebOrders/Login.aspx');
     await page.getByLabel('Username:').fill('Tester');
@@ -16,7 +16,7 @@ test.describe('Web Orders Flow', () => {
     await expect(page).toHaveURL(/.*WebOrders\/default\.aspx/);
   });
 
-  test('Create Order - Verify Order', async () => {
+  test('Create Order - Verify Order', async ({ page }: { page: Page }) => {
     await page.getByRole('link', { name: 'Order', exact: true }).click();
     await expect(page).toHaveURL(/.*Process\.aspx/);
 
@@ -42,7 +42,7 @@ test.describe('Web Orders Flow', () => {
     await expect(createdUserCell).toHaveText(ExpUserName);
   });
 
-  test('Update Order - Verify Order', async () => {
+  test('Update Order - Verify Order', async ({ page }: { page: Page }) => {
     const row = page.locator('#ctl00_MainContent_orderGrid tr').filter({ hasText: ExpUserName });
     await row.locator('input[alt="Edit"]').click();
     await page.locator('#ctl00_MainContent_fmwOrder_TextBox3').fill('Delhi');
@@ -54,7 +54,7 @@ test.describe('Web Orders Flow', () => {
     await expect(updatedCityCell).toHaveText('Delhi');
   });
 
-  test('Delete Order - Verify Order', async () => {
+  test('Delete Order - Verify Order', async ({ page }: { page: Page }) => {
     const userRow: Locator = page.locator('table#ctl00_MainContent_orderGrid tr')
       .filter({ has: page.locator('td', { hasText: ExpUserName }) });
 
@@ -66,7 +66,7 @@ test.describe('Web Orders Flow', () => {
     await expect(table).not.toContainText(ExpUserName);
   });
 
-  test.afterAll('Logout', async () => {
+  test.afterAll('Logout', async ({ page }: { page: Page }) => {
     await page.getByRole('link', { name: 'Logout' }).click();
     await expect(page).toHaveURL(/Login\.aspx/i);
   });

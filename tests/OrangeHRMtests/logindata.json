@@ -1,0 +1,4 @@
+[
+  { "username": "Admin", "password": "admin123", "expectSuccess": true },
+  { "username": "Admin", "password": "wrongpass", "expectSuccess": false }
+]
